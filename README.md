@@ -79,7 +79,7 @@ model context, saving tokens on every tool call.
 
 ## Requirements
 
-- **A0 Lite** `>=0.21,<1` (declared in `plugin.json`; developed and verified on 0.21.1).
+- **A0 Lite** `>=0.21` (declared in `plugin.json`; developed and verified on 0.21.1).
 - **Skills** already installed (not bundled in this plugin, because they are shared with
   other agents on the machine):
   - `ponytail` — typically in `~/.agents/skills/ponytail/SKILL.md`
@@ -103,8 +103,8 @@ Manually, by copying this repository into the `plugins/<author>/<repo>/` folder 
 config root. For the global user config root that is:
 
 ```sh
-mkdir -p ~/.a0lite/config/.a0lite/plugins/local
-cp -R a0-lean-modes ~/.a0lite/config/.a0lite/plugins/local/lean_modes
+mkdir -p ~/.a0lite/config/.a0lite/plugins/malaga82
+cp -R a0-lean-modes ~/.a0lite/config/.a0lite/plugins/malaga82/a0_lean_modes
 ```
 
 Then reload A0 Lite (`/reload`) so the extension is loaded. Changes to plugins, extensions,
@@ -116,17 +116,21 @@ Verify the installation:
 $A0LITE plugins
 ```
 
-The plugin is listed as `local/lean_modes` on the author's machine (the `name` in
-`plugin.json`); after a GitHub install, use whatever exact name the `plugins` list shows.
+A GitHub install registers the plugin as `malaga82/a0_lean_modes` (the `name` in
+`plugin.json`). The author's development machine instead runs a local copy named
+`local/lean_modes`, with its own `plugin.json` carrying that name and the same
+extension. In both cases, use the exact name shown by `$A0LITE plugins`.
 
 ## Turning the plugin on and off
 
 The whole plugin — all three prompt sections — is toggled as one:
 
 ```sh
-$A0LITE plugins off local/lean_modes   # then /reload
-$A0LITE plugins on  local/lean_modes   # then /reload
+$A0LITE plugins off malaga82/a0_lean_modes   # then /reload
+$A0LITE plugins on  malaga82/a0_lean_modes   # then /reload
 ```
+
+(On a local copy installed as `local/lean_modes`, use that name instead.)
 
 `plugin.json` may also carry `"disabled": true` to ship the plugin off by default, and the
 `plugins` map in `config.json` overrides that per name. Config roots merge closest-first,
@@ -183,11 +187,12 @@ wording, the default levels, or the stop phrases, then reload.
 
 | Key | Value on the author machine |
 | --- | --- |
-| `name` | `local/lean_modes` |
+| `name` | `malaga82/a0_lean_modes` |
 | `title` | `Caveman · Ponytail · RTK` |
 | `description` | Default-on modes: ponytail (full), caveman (full) and rtk output compaction, injected as system-prompt sections |
 | `version` | `0.1.0` |
-| `a0lite` | `>=0.21,<1` |
+| `a0lite` | `>=0.21` |
+| `categories` | `prompting`, `context`, `personality` |
 
 An unmet `a0lite` requirement is a warning only; it never stops an install or a start.
 
@@ -195,8 +200,8 @@ An unmet `a0lite` requirement is a warning only; it never stops an install or a 
 
 1. Turn the plugin off: `$A0LITE plugins off local/lean_modes`, then `/reload`.
 2. Remove the plugin folder, for example
-   `~/.a0lite/config/.a0lite/plugins/local/lean_modes` (or the folder a GitHub install
-   placed it in, shown by `$A0LITE plugins`).
+   `~/.a0lite/config/.a0lite/plugins/malaga82/a0_lean_modes` for a GitHub install,
+   or the folder shown by `$A0LITE plugins` for a local copy.
 3. Reload again.
 
 The external pieces are unaffected and stay installed: the `ponytail` and `caveman` skills
@@ -246,7 +251,7 @@ Publishing notes for contributors pushing to this repository:
 
 ## Compatibility
 
-- A0 Lite `>=0.21,<1` (requirement in `plugin.json`).
+- A0 Lite `>=0.21` (requirement in `plugin.json`).
 - Verified by the author on A0 Lite 0.21.1 with rtk 1.3.0.
 - No dependencies between plugins; the external skills and the `rtk` binary are runtime
   requirements of the modes, not plugin dependencies, so they are deliberately not copied
