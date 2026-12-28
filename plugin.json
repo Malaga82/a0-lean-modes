@@ -2,7 +2,7 @@
   "name": "malaga82/a0_lean_modes",
   "title": "Caveman · Ponytail · RTK",
   "description": "Default-on modes: ponytail (full), caveman (full) and rtk output compaction, injected as system-prompt sections",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "a0lite": ">=0.21",
   "categories": [
     "prompting",

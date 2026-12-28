@@ -11,7 +11,9 @@ session, and manages them as one unit:
 
 A0 Lite has no Claude Code hooks to activate third-party skills at session start, so this
 plugin activates the modes the A0 Lite way: a single extension adds three sections to the
-system prompt, each one pointing at an external skill or binary that is already installed.
+system prompt, each one pointing at an external skill or binary. The two skills are
+fetched from their original repositories on request (see
+[Installation](#installation)); nothing is bundled.
 No daemons, no network calls, no stored credentials, no code execution beyond the prompt
 sections themselves.
 
@@ -80,14 +82,16 @@ model context, saving tokens on every tool call.
 ## Requirements
 
 - **A0 Lite** `>=0.21` (declared in `plugin.json`; developed and verified on 0.21.1).
-- **Skills** already installed (not bundled in this plugin, because they are shared with
-  other agents on the machine):
-  - `ponytail` — typically in `~/.agents/skills/ponytail/SKILL.md`
-  - `caveman` — typically in `~/.agents/skills/caveman/SKILL.md`
+- **Skills** `ponytail` and `caveman` — optional at install time and **not bundled** in
+  this plugin (they are fetched from their original repositories, never copied). If they
+  are not already installed, `/lean_modes install` offers to fetch them (see
+  [Installation](#installation)). Typical locations: `~/.agents/skills/ponytail/SKILL.md`,
+  `~/.agents/skills/caveman/SKILL.md`, or `<config root>/skills/<name>/SKILL.md`.
 - **`rtk` binary on `PATH`** (verified with rtk 1.3.0): `rtk --version`.
 
 If a skill or the binary is missing, the corresponding prompt section still loads but has
-nothing to point at. Install the missing piece, or say `stop ponytail` / `stop caveman` /
+nothing to point at. Fetch the skills with `/lean_modes install`, install
+the binary, or say `stop ponytail` / `stop caveman` /
 `stop rtk` in the session.
 
 ## Installation
@@ -121,6 +125,34 @@ A GitHub install registers the plugin as `malaga82/a0_lean_modes` (the `name` in
 `local/lean_modes`, with its own `plugin.json` carrying that name and the same
 extension. In both cases, use the exact name shown by `$A0LITE plugins`.
 
+### Fetching the ponytail and caveman skills
+
+The prompt sections point at the `ponytail` and `caveman` skills, which this plugin does
+not bundle. Either install them yourself in `~/.agents/skills/` (shared with other agents)
+or anywhere else A0 Lite discovers skills, or let the plugin fetch them in A0 Lite form:
+
+```text
+/lean_modes                report whether each skill is installed, and where
+/lean_modes install        ask, per missing skill, whether to fetch it from its original repository
+/lean_modes install ponytail caveman   install the named skills without asking
+```
+
+- Asking uses an A0 Lite dialog on the terminal and needs someone to ask: from a
+  non-interactive shell, `install` without names only reports what is missing.
+- Sources: `ponytail` from
+  <https://raw.githubusercontent.com/DietrichGebert/ponytail/main/skills/ponytail/SKILL.md>,
+  `caveman` from
+  <https://raw.githubusercontent.com/JuliusBrussee/caveman/main/skills/caveman/SKILL.md>
+  (the `main` branch of each original project, fetched at request time, never vendored).
+- Destination: `<config root>/skills/<name>/SKILL.md` of the closest config root — exactly
+  where A0 Lite reads skills — followed by `/reload` to load them.
+- A skill already found anywhere A0 Lite discovers skills (config roots, `~/.agents`, or
+  another plugin) is reported and left untouched; a fetched file is accepted only if it is
+  a skill file for that name.
+- Skipping is fine at install time: the plugin works without the skills, and the
+  corresponding mode simply has nothing to follow until the skill appears (or the user
+  says `stop ponytail` / `stop caveman`). Re-run `/lean_modes install` any time later.
+
 ## Turning the plugin on and off
 
 The whole plugin — all three prompt sections — is toggled as one:
@@ -140,11 +172,12 @@ prompts are not read.
 
 Per-mode control without touching the plugin (see [above](#what-each-mode-does)):
 `stop ponytail`, `stop caveman`, `stop rtk`, `normal mode`, `/ponytail off`,
-`/ponytail lite`, `/ponytail ultra`, `/caveman ultra`, `/caveman wenyan`.
+`/ponytail lite`, `/ponytail ultra`, `/caveman ultra`, `/caveman wenyan`, and
+`/lean_modes` to check or fetch the skills behind the first two.
 
 ## How it works
 
-One file, `extensions/modes.py`, registers a handler after `extensions.agent.sections`
+The prompt sections live in one file, `extensions/modes.py`, which registers a handler after `extensions.agent.sections`
 (order 2) and sets three entries in the system-prompt sections:
 
 ```python
@@ -162,6 +195,10 @@ entire mechanism: there is no hook rewriting tool calls, no wrapper script, and 
 this plugin executes at command time. RTK compaction happens because the agent chooses to
 run commands through `rtk`, as instructed by the `rtk` section.
 
+A second file, `extensions/skills_install.py`, adds the `/lean_modes` command: it reports
+skill presence and, only after asking, fetches missing skills into the closest config root
+(see [Installation](#installation)).
+
 This plugin replaced a standalone `modes.py` that used to live directly in
 `<config root>/extensions/`; moving it into a plugin folder makes the three modes
 installable, updatable, and switchable as one named unit in `/plugins`.
@@ -174,7 +211,8 @@ a0-lean-modes/
 ├── README.md            # this file
 ├── .gitignore           # __pycache__/ and *.pyc
 └── extensions/
-    └── modes.py         # the ponytail / caveman / rtk prompt sections
+    ├── modes.py            # the ponytail / caveman / rtk prompt sections
+    └── skills_install.py   # /lean_modes: status + asked fetch of the two skills
 ```
 
 ## Configuration
@@ -183,6 +221,9 @@ There is no runtime configuration file and no setting of its own. Behavior is fi
 three prompt-section strings in `extensions/modes.py`; edit those strings to change the
 wording, the default levels, or the stop phrases, then reload.
 
+The only other knob is `/lean_modes install [ponytail|caveman] ...`, which decides per
+skill whether to fetch it (see [Installation](#installation)).
+
 `plugin.json` fields used:
 
 | Key | Value on the author machine |
@@ -190,7 +231,7 @@ wording, the default levels, or the stop phrases, then reload.
 | `name` | `malaga82/a0_lean_modes` |
 | `title` | `Caveman · Ponytail · RTK` |
 | `description` | Default-on modes: ponytail (full), caveman (full) and rtk output compaction, injected as system-prompt sections |
-| `version` | `0.1.0` |
+| `version` | `0.2.0` |
 | `a0lite` | `>=0.21` |
 | `categories` | `prompting`, `context`, `personality` |
 
@@ -205,7 +246,8 @@ An unmet `a0lite` requirement is a warning only; it never stops an install or a 
 3. Reload again.
 
 The external pieces are unaffected and stay installed: the `ponytail` and `caveman` skills
-in `~/.agents/skills/`, and the `rtk` binary. To go back to the pre-plugin setup instead,
+in `~/.agents/skills/` (and any copies `/lean_modes install` fetched into
+`<config root>/skills/ponytail/` or `<config root>/skills/caveman/`), and the `rtk` binary. To go back to the pre-plugin setup instead,
 copy `extensions/modes.py` into `<config root>/extensions/modes.py` and remove the plugin
 folder.
 
@@ -235,6 +277,9 @@ Publishing notes for contributors pushing to this repository:
 - **Modes do not appear in a session.** Confirm the plugin is on (`$A0LITE plugins`), then
   `/reload`. The sections are built when the system prompt is assembled, so a profile
   change made mid-session applies from the next prompt rebuild.
+- **`/lean_modes` reports a skill as not installed.** Run `/lean_modes install` on a
+  terminal: it asks per missing skill and fetches on confirmation. Without a terminal it
+  cannot ask, so name the skills: `/lean_modes install ponytail caveman`. Then `/reload`.
 - **Ponytail or Caveman seems inactive.** The section only points at the skill; check that
   `ponytail` / `caveman` actually resolve (`$A0LITE info` lists every skill in use with its
   path) and install them under `~/.agents/skills/` if missing.
@@ -253,7 +298,7 @@ Publishing notes for contributors pushing to this repository:
 
 - A0 Lite `>=0.21` (requirement in `plugin.json`).
 - Verified by the author on A0 Lite 0.21.1 with rtk 1.3.0.
-- No dependencies between plugins; the external skills and the `rtk` binary are runtime
-  requirements of the modes, not plugin dependencies, so they are deliberately not copied
-  into this repository.
+- No dependencies between plugins. The `ponytail`/`caveman` skills are deliberately not
+  bundled or copied into this repository: `/lean_modes install` fetches them from their
+  originals on request, and the `rtk` binary is a plain runtime requirement.
 - No `LICENSE` file is included yet.
