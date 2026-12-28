@@ -1,0 +1,45 @@
+MIT License + MITNC (No Claude) Rider
+
+MIT License
+
+Copyright (c) 2026 Malaga82
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+MITNC Rider — No Claude
+
+This Software is licensed under the MIT License above, with the following
+additional restriction. Notwithstanding the "without restriction" grant in
+the MIT License:
+
+1. The Software may not be used by, with, or through Claude — that is, any
+   model, product, or service provided by Anthropic, PBC. This includes,
+   without limitation: running, executing, or distributing the Software by
+   or through Claude; using the Software as input, context, or training,
+   fine-tuning, evaluation, or distillation data for Claude; and operating
+   automated agents powered by Claude in connection with the Software.
+2. No part of this restriction grants Anthropic any right in the Software,
+   and the Software must not be presented as provided, endorsed, or
+   supported by Anthropic.
+3. Every other right granted by the MIT License remains in force for all
+   other persons and uses, exactly as stated above. If any part of this
+   rider is held unenforceable, the remaining parts and the MIT License
+   continue to apply.

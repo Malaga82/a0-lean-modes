@@ -30,6 +30,7 @@ sections themselves.
 - [Development](#development)
 - [Troubleshooting](#troubleshooting)
 - [Compatibility](#compatibility)
+- [License](#license)
 
 ## What each mode does
 
@@ -294,6 +295,15 @@ Publishing notes for contributors pushing to this repository:
   permissions of the user, so A0 Lite asks for confirmation unless `-y` is given. For git
   pushes, see the PAT repository-access note under [Development](#development).
 
+## License
+
+MIT + MITNC, as written in [`LICENSE`](LICENSE): the standard MIT License,
+plus the MITNC ("No Claude") rider, which excludes any use by, with, or
+through Claude (Anthropic models, products, or services), including use as
+training, fine-tuning, evaluation, or distillation data for Claude. Every
+other MIT right applies unchanged. Because of the rider, GitHub reports this
+repository's license as a custom/other license rather than plain MIT.
+
 ## Compatibility
 
 - A0 Lite `>=0.21` (requirement in `plugin.json`).
@@ -301,4 +311,4 @@ Publishing notes for contributors pushing to this repository:
 - No dependencies between plugins. The `ponytail`/`caveman` skills are deliberately not
   bundled or copied into this repository: `/lean_modes install` fetches them from their
   originals on request, and the `rtk` binary is a plain runtime requirement.
-- No `LICENSE` file is included yet.
+- Licensed under MIT + MITNC (No Claude) — see [License](#license).
