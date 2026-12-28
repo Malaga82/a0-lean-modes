@@ -297,12 +297,21 @@ Publishing notes for contributors pushing to this repository:
 
 ## License
 
-MIT + MITNC, as written in [`LICENSE`](LICENSE): the standard MIT License,
-plus the MITNC ("No Claude") rider, which excludes any use by, with, or
-through Claude (Anthropic models, products, or services), including use as
-training, fine-tuning, evaluation, or distillation data for Claude. Every
-other MIT right applies unchanged. Because of the rider, GitHub reports this
-repository's license as a custom/other license rather than plain MIT.
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
+Written in [`LICENSE`](LICENSE) according to
+<https://github.com/the-shop/mitnc> (MITNC-1.1,
+`SPDX-License-Identifier: LicenseRef-MITNC-1.1`): MIT-style rights for
+everyone, with all rights — including text-and-data-mining rights under
+EU 2019/790 Art. 4(3) — reserved against "Excluded Parties": AI labs that
+train on publicly available works and then asymmetrically restrict public
+research or VIP-gate frontier models. `NC` means **No Capture**, not
+NonCommercial: commercial use, forks, and resale stay free for everyone
+else, and a lab that cures its conduct for 30 consecutive days regains
+rights automatically. (MITNC-1.0, the first "No Claude" edition, named a
+single company; 1.1 replaces the name with conduct-based rules.) GitHub
+shows this repository's license as `Other`, as the MITNC project itself
+documents for forges.
 
 ## Compatibility
 
@@ -311,4 +320,4 @@ repository's license as a custom/other license rather than plain MIT.
 - No dependencies between plugins. The `ponytail`/`caveman` skills are deliberately not
   bundled or copied into this repository: `/lean_modes install` fetches them from their
   originals on request, and the `rtk` binary is a plain runtime requirement.
-- Licensed under MIT + MITNC (No Claude) — see [License](#license).
+- Licensed under MITNC-1.1 (MIT + No Capture) from <https://github.com/the-shop/mitnc> — see [License](#license).
